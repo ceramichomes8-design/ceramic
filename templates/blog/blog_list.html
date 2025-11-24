@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen from-gray-50 to-blue-50">
+    
+    <!-- Simple Header -->
+    <div class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-8">
+            <h4 class="font-display text-5xl md:text-5xl font-extrabold text-gray-900 mb-5 tracking-tight">Blogs</h4>
+        </div>
+    </div>
+
+    <!-- Blog Posts Grid -->
+    <div class="max-w-6xl mx-auto px-6 py-12">
+        {% if posts %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for post in posts %}
+<article class="group bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-200">
+                        
+                        <!-- Post Image -->
+                        <div class="h-48 overflow-hidden">
+                            {% if post.cover_image %}
+                                <img src="{{ post.cover_image.url }}" 
+                                     alt="{{ post.title }}" 
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                            {% else %}
+                                <div class="w-full h-full bg-gray-200 flex items-center justify-center">
+                                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" 
+                                              d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                                    </svg>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Post Content -->
+                        <div class="p-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-2 hover:text-blue-600 transition-colors duration-200">
+                                <a href="{% url 'blog_detail' slug=post.slug %}">{{ post.title }}</a>
+                            </h2>
+                            
+                            <p class="text-gray-600 text-sm mb-4">
+                                {{ post.created_at|date:"M d, Y" }}
+                            </p>
+                            
+                            <a href="{% url 'blog_detail' slug=post.slug %}" 
+                               class="text-blue-600 font-medium hover:text-blue-800 transition-colors duration-200">
+                                Read More →
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-12">
+                <p class="text-gray-500 text-lg">No posts yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

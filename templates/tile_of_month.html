@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if featured_tile.meta_title %}
+    <meta name="title" content="{{ featured_tile.meta_title }}">
+{% endif %}
+
+{% if featured_tile.meta_description %}
+    <meta name="description" content="{{ featured_tile.meta_description }}">
+{% else %}
+    <meta name="description" content="Discover premium ceramic tiles for home, double charged vitrified tiles, and luxury bathroom fittings. Upgrade your interiors with Ceramic Homes today!">
+{% endif %}
+
+{% if featured_tile.meta_tags %}
+    <meta name="keywords" content="{{ featured_tile.meta_tags }}">
+{% else %}
+    <meta name="keywords" content="ceramic tiles for home, double charged vitrified tiles, vitrified tiles vs ceramic tiles, marble finish floor tiles, bathroom wall tiles design, kitchen tiles design, outdoor floor tiles, best floor tiles for living room, luxury bathroom fittings, bathroom fittings brands in India, best faucets and showers, wash basin designs for bathroom, modern bathroom fittings, affordable bathroom fittings, bathroom accessories set, sanitaryware and fittings, bathroom renovation ideas, bathroom fittings shop near me, modern tiles design 2025, tile showroom near me">
+{% endif %}
+
+<!-- Hero Section - Tile of the Month -->
+<section class="relative overflow-hidden from-slate-50 via-white to-blue-50 min-h-screen">
+    
+    {% if featured_tile %}
+    <!-- Main Featured Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-16">
+        
+        <!-- Header Badge -->
+        <div class="text-center mb-8 lg:mb-12 fade-in-up">
+            <div class="inline-flex items-center space-x-3 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg border border-white/50">
+                <div class="w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full animate-pulse"></div>
+                <span class="text-sm font-semibold text-gray-700 uppercase tracking-wider">
+                    Featured {{ current_month|date:"F Y" }}
+                </span>
+                <div class="w-2 h-2 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-pulse"></div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center mb-16">
+            
+            <!-- Left: Image Showcase -->
+            <div class="relative order-2 lg:order-1">
+                
+                <!-- Primary Image -->
+                <div class="relative group">
+                    <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl overflow-hidden shadow-2xl">
+                        {% if featured_tile.showcase_image_1 %}
+                            <img src="{{ featured_tile.showcase_image_1.url }}" 
+                                 alt="{{ featured_tile.story_title }}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        {% else %}
+                            <img src="{{ tile.image.url }}" 
+                                 alt="{{ tile.name }}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Floating accent -->
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-full backdrop-blur-sm border border-white/30 animate-pulse"></div>
+                </div>
+
+                <!-- Secondary Images -->
+                {% if featured_tile.showcase_image_2 or featured_tile.showcase_image_3 %}
+                <div class="flex space-x-4 mt-6">
+                    {% if featured_tile.showcase_image_2 %}
+                    <div class="flex-1 aspect-video bg-gray-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-500 group">
+                        <img src="{{ featured_tile.showcase_image_2.url }}" 
+                             alt="Lifestyle view" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    {% endif %}
+                    
+                    {% if featured_tile.showcase_image_3 %}
+                    <div class="flex-1 aspect-video bg-gray-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-500 group">
+                        <img src="{{ featured_tile.showcase_image_3.url }}" 
+                             alt="Detail view" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                <!-- View Counter Badge -->
+                <div class="absolute top-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-medium">
+                    {{ featured_tile.view_count }} views
+                </div>
+            </div>
+
+            <!-- Right: Content -->
+            <div class="order-1 lg:order-2 space-y-8">
+                
+                <!-- Story Title -->
+                <div class="space-y-4 slide-in-right">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 leading-tight" style="font-family: 'Cinzel', serif;">
+                        {{ featured_tile.story_title }}
+                    </h1>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></div>
+                        <span class="text-lg font-medium text-gray-600 uppercase tracking-wide">{{ tile.name }}</span>
+                    </div>
+                </div>
+
+                <!-- Story Description -->
+                <div class="fade-in-element" style="animation-delay: 0.3s">
+                    <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed font-light">
+                        {{ featured_tile.story_description }}
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4 fade-in-element" style="animation-delay: 0.7s">
+                    {% if featured_tile.catalogue %}
+                    <a href="{{ featured_tile.catalogue }} " class="flex-1">
+                        <button class="w-full border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-2xl hover:border-gray-400 hover:bg-gray-50 transition-all duration-500 font-bold text-lg transform hover:scale-105">
+                            View Catalogue
+                        </button>
+                    </a>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+        <!-- User Experience Section -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-xl border border-white/50 mb-16 fade-in-up" style="animation-delay: 0.9s">
+            <div class="max-w-4xl mx-auto text-center space-y-6">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900" style="font-family: 'Cinzel', serif;">
+                    The Experience
+                </h2>
+                
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mx-auto"></div>
+                
+                <p class="text-lg lg:text-xl text-gray-700 leading-relaxed font-light">
+                    {{ featured_tile.user_experience }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Technical Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+<div class="bg-white/95 p-6 rounded-2xl border border-gray-200 text-center shadow-lg 
+            hover:shadow-[0_0_20px_rgba(255,215,0,0.6)] 
+            hover:scale-105 transition-all duration-300 relative z-10">
+    <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Material</h3>
+    <p class="text-lg font-semibold text-gray-900">{{ tile.get_material_display|default:"Premium" }}</p>
+</div>
+
+    
+    <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-white/50 text-center overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group detail-card-entrance" style="animation-delay: 0.4s">
+        <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Finish</h3>
+        <p class="text-lg font-semibold text-gray-900">{{ tile.get_finish_display|default:"Standard" }}</p>
+    </div>
+    
+    <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-white/50 text-center overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group detail-card-entrance" style="animation-delay: 0.6s">
+        <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Design</h3>
+        <p class="text-lg font-semibold text-gray-900">{{ tile.design|default:"Contemporary" }}</p>
+    </div>
+    
+    <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-white/50 text-center overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group detail-card-entrance" style="animation-delay: 0.8s">
+        <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Stock</h3>
+        <p class="text-lg font-semibold text-gray-900">
+            {% if tile.stock_quantity > 0 %}
+                {{ tile.stock_quantity }} Available
+            {% else %}
+                Contact Us
+            {% endif %}
+        </p>
+        
+    </div>
+</div>
+
+
+        <!-- Suitable For Section -->
+        {% if tile.suitable_for %}
+        <div class="text-center mb-16 fade-in-element" style="animation-delay: 1s">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6" style="font-family: 'Cinzel', serif;">Perfect For</h3>
+            <div class="flex flex-wrap justify-center gap-3">
+                {% for area in tile.suitable_for %}
+                    {% for choice in tile.SUITABLE_FOR_CHOICES %}
+                        {% if choice.0 == area %}
+                            <span class="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-3 rounded-full text-sm font-medium transform hover:scale-105 transition-transform duration-300 shadow-lg">
+                                {{ choice.1 }}
+                            </span>
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Background Elements -->
+    
+    <div class="absolute bottom-20 left-20 w-96 h-96 bg-gradient-to-br from-purple-100/50 to-pink-100/50 rounded-full blur-3xl"></div>
+
+    {% else %}
+    <!-- No Featured Tile Message -->
+    <div class="min-h-screen flex items-center justify-center px-4">
+        <div class="text-center space-y-8">
+            <div class="w-32 h-32 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mx-auto">
+                <svg class="w-16 h-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-900" style="font-family: 'Cinzel', serif;">Coming Soon</h1>
+            <p class="text-lg text-gray-600">{{ message }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+</section>
+
+<!-- Related Tiles Section -->
+{% if related_tiles %}
+<section class="bg-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4" style="font-family: 'Cinzel', serif;">
+                From The Same Collection
+            </h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for related_tile in related_tiles %}
+            <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 related-product-card group" style="animation-delay: {{ forloop.counter0|floatformat:1|add:'0.1' }}s">
+                <div class="relative aspect-square bg-gray-100 overflow-hidden">
+                    {% if related_tile.image %}
+                        <img src="{{ related_tile.image.url }}" 
+                             alt="{{ related_tile.name }}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-gray-300">
+                            <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                            </svg>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-500"></div>
+                </div>
+
+                <div class="p-6 space-y-4">
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors duration-300">
+                        {{ related_tile.name }}
+                    </h3>
+                    
+                    <div class="flex items-center justify-between">
+                        <a href="{% url 'tile_detail' related_tile.id %}" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 text-sm font-medium">
+                            View
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Success Message -->
+<div id="successMessage" class="fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg hidden z-50 transform transition-all duration-500">
+    <p id="successText" class="flex items-center space-x-2">
+        <i data-lucide="check-circle" class="w-5 h-5"></i>
+        <span></span>
+    </p>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+{% if pdfs %}
+<!-- Container with 4-column responsive grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-6">
+    {% for pdf in pdfs %}
+        <div class="bg-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200">
+            
+            <!-- Image/PDF Section -->
+            <div class="p-6 bg-gray-200 flex items-center justify-center" style="min-height: 200px;">
+                {% if pdf.image %}
+                    <img src="{{ pdf.image.url }}" 
+                         alt="{{ pdf.name }}" 
+                         class="max-w-full max-h-full object-contain rounded border border-gray-300 shadow-sm">
+                {% else %}
+                    <div class="w-32 h-40 bg-white rounded border border-gray-300 shadow-sm flex items-center justify-center">
+                        <i class="fas fa-file-pdf text-3xl text-red-500"></i>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Content Section -->
+            <div class="bg-white p-4">
+                <!-- Title and Description -->
+                <div class="mb-4">
+                    <h3 class="font-semibold text-gray-900 text-lg mb-1">{{ pdf.name }}</h3>
+                    {% if pdf.description %}
+                        <p class="text-sm text-gray-600">{{ pdf.description }}</p>
+                    {% else %}
+                        <p class="text-sm text-gray-500">PDF Document</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex space-x-2">
+                    
+                    
+                    <!-- View Button -->
+                    <a href="{{ pdf.link }}" 
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="flex items-center px-3 py-2 text-sm text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors duration-150">
+                        <i class="fas fa-external-link-alt mr-2"></i>
+                        View
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>    
+{% endif %}
+
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+        <nav aria-label="Pagination" class="mt-10">
+            <ul class="flex justify-center items-center space-x-2 text-sm font-medium">
+                {% if page_obj.has_previous %}
+                    <li>
+                        <a href="?page=1" class="px-3 py-2 bg-gray-100 rounded hover:bg-gray-200 transition">« First</a>
+                    </li>
+                    <li>
+                        <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-2 bg-gray-100 rounded hover:bg-gray-200 transition">‹ Prev</a>
+                    </li>
+                {% endif %}
+
+                <li>
+                    <span class="px-4 py-2 bg-blue-500 text-white rounded shadow">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+                </li>
+
+                {% if page_obj.has_next %}
+                    <li>
+                        <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-2 bg-gray-100 rounded hover:bg-gray-200 transition">Next ›</a>
+                    </li>
+                    <li>
+                        <a href="?page={{ page_obj.paginator.num_pages }}" class="px-3 py-2 bg-gray-100 rounded hover:bg-gray-200 transition">Last »</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+</div>
+<br>
+<br>
+<br>
+{% endblock content %}

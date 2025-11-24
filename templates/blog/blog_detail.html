@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% if post.meta_title %}
+    <meta name="title" content="{{ post.meta_title }}">
+{% endif %}
+
+{% if post.meta_description %}
+    <meta name="description" content="{{ post.meta_description }}">
+{% else %}
+    <meta name="description" content="Discover premium ceramic tiles for home, double charged vitrified tiles, and luxury bathroom fittings. Upgrade your interiors with Ceramic Homes today!">
+{% endif %}
+
+{% if post.meta_tags %}
+    <meta name="keywords" content="{{ post.meta_tags }}">
+{% else %}
+    <meta name="keywords" content="ceramic tiles for home, double charged vitrified tiles, vitrified tiles vs ceramic tiles, marble finish floor tiles, bathroom wall tiles design, kitchen tiles design, outdoor floor tiles, best floor tiles for living room, luxury bathroom fittings, bathroom fittings brands in India, best faucets and showers, wash basin designs for bathroom, modern bathroom fittings, affordable bathroom fittings, bathroom accessories set, sanitaryware and fittings, bathroom renovation ideas, bathroom fittings shop near me, modern tiles design 2025, tile showroom near me">
+{% endif %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <!-- Article Container -->
+    <article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        
+        <!-- Article Header Section -->
+        <header class="mb-16 animate-fade-in">
+            <!-- Breadcrumb (optional) -->
+            <nav class="flex items-center text-sm text-gray-500 mb-8">
+                <a href="{% url 'home' %}" class="hover:text-black transition">Home</a>
+                <span class="mx-3">/</span>
+                <a href="#" class="hover:text-black transition">Blog</a>
+                <span class="mx-3">/</span>
+                <span class="text-gray-900 font-medium truncate">{{ post.title|truncatewords:5 }}</span>
+            </nav>
+
+            <!-- Title -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6 tracking-tight">
+                {{ post.title }}
+            </h1>
+            
+            <!-- Meta Information -->
+            <div class="flex flex-wrap items-center gap-6 text-gray-600 border-b border-gray-200 pb-8">
+                <!-- Published Date -->
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <time datetime="{{ post.created_at|date:'c' }}" class="text-sm sm:text-base font-medium">
+                        {{ post.created_at|date:"M j, Y" }}
+                    </time>
+                </div>
+
+                <!-- Reading Time (optional - if you have this field) -->
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span class="text-sm sm:text-base font-medium">5 min read</span>
+                </div>
+
+                <!-- Category Badge (optional) -->
+                <div>
+                    <span class="inline-block bg-black text-white text-xs font-semibold px-3 py-1 rounded-full">
+                        Tiles & Design
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Cover Image -->
+        {% if post.cover_image %}
+            <div class="mb-16 animate-fade-in">
+                <div class="relative overflow-hidden rounded-3xl shadow-2xl group">
+                    <img src="{{ post.cover_image.url }}" 
+                        alt="{{ post.title }}" 
+                        class="w-full h-80 sm:h-96 md:h-[500px] object-cover group-hover:scale-105 transition-transform duration-700"
+                        loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Article Content -->
+        <div class="prose prose-lg prose-gray max-w-none">
+            <style>
+                .prose {
+                    --tw-prose-body: rgb(55, 65, 81);
+                    --tw-prose-headings: rgb(17, 24, 39);
+                    --tw-prose-lead: rgb(75, 85, 99);
+                    --tw-prose-links: rgb(0, 0, 0);
+                    --tw-prose-bold: rgb(17, 24, 39);
+                    --tw-prose-counters: rgb(107, 114, 128);
+                    --tw-prose-bullets: rgb(209, 213, 219);
+                    --tw-prose-hr: rgb(229, 231, 235);
+                    --tw-prose-quotes: rgb(107, 114, 128);
+                    --tw-prose-quote-borders: rgb(229, 231, 235);
+                    --tw-prose-captions: rgb(107, 114, 128);
+                    --tw-prose-code: rgb(17, 24, 39);
+                    --tw-prose-pre-code: rgb(243, 244, 246);
+                    --tw-prose-pre-bg: rgb(17, 24, 39);
+                    --tw-prose-th-borders: rgb(209, 213, 219);
+                    --tw-prose-td-borders: rgb(229, 231, 235);
+                }
+
+                .blog-content h2 {
+                    @apply text-3xl font-bold text-gray-900 mt-12 mb-6 pt-8 border-t border-gray-200;
+                }
+
+                .blog-content h3 {
+                    @apply text-2xl font-bold text-gray-900 mt-8 mb-4;
+                }
+
+                .blog-content p {
+                    @apply text-gray-700 leading-8 mb-6;
+                }
+
+                .blog-content ul,
+                .blog-content ol {
+                    @apply my-8 pl-8;
+                }
+
+                .blog-content li {
+                    @apply text-gray-700 mb-3 leading-7;
+                }
+
+                .blog-content strong {
+                    @apply font-bold text-gray-900;
+                }
+
+                .blog-content em {
+                    @apply italic text-gray-800;
+                }
+
+                .blog-content blockquote {
+                    @apply border-l-4 border-black pl-6 py-1 my-8 italic text-gray-700 bg-gray-50 px-6 rounded-r-lg;
+                }
+
+                .blog-content a {
+                    @apply text-black font-semibold hover:underline transition-all;
+                }
+
+                .blog-content img {
+                    @apply rounded-2xl shadow-lg my-10 max-w-full h-auto;
+                }
+
+                .blog-content table {
+                    @apply w-full border-collapse my-8 shadow-sm;
+                }
+
+                .blog-content th {
+                    @apply bg-gray-900 text-white px-6 py-3 text-left font-semibold;
+                }
+
+                .blog-content td {
+                    @apply border border-gray-200 px-6 py-3 text-gray-700;
+                }
+
+                .blog-content tr:hover {
+                    @apply bg-gray-50;
+                }
+            </style>
+
+            <div class="blog-content text-left">
+                {{ post.content|safe }}
+            </div>
+        </div>
+
+        <!-- Article Footer -->
+        <footer class="mt-16 pt-12 border-t border-gray-200">
+            <!-- Share Section -->
+            <div class="mb-12">
+                <h3 class="text-lg font-bold text-gray-900 mb-6">More About Us</h3>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://www.facebook.com/share/17PoTjRVbB/?mibextid=wwXIfr" 
+                        target="_blank" rel="noopener noreferrer"
+                        class="flex items-center gap-2 px-5 py-3 bg-gray-100 hover:bg-blue-50 text-gray-700 rounded-lg transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        Facebook
+                    </a>
+                         <a href="https://www.instagram.com/ceramic.homes/" 
+                    target="_blank" rel="noopener noreferrer"
+                    class="flex items-center gap-2 px-5 py-3 bg-gray-100 hover:bg-pink-100 text-gray-700 rounded-lg transition">
+                    
+                    <!-- Instagram Icon -->
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.342 3.608 1.317.975.975 1.255 2.242 1.317 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.342 2.633-1.317 3.608-.975.975-2.242 1.255-3.608 1.317-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.342-3.608-1.317-.975-.975-1.255-2.242-1.317-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.342-2.633 1.317-3.608.975-.975 2.242-1.255 3.608-1.317C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.765.131 4.633.404 3.68 1.358 2.727 2.312 2.454 3.445 2.395 4.732.013 8.332 0 8.741 0 12c0 3.259.013 3.668.072 4.948.059 1.287.332 2.42 1.285 3.374.954.954 2.086 1.227 3.374 1.285C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.287-.059 2.42-.332 3.374-1.285.954-.954 1.227-2.086 1.285-3.374.059-1.28.072-1.689.072-4.948s-.013-3.668-.072-4.948c-.059-1.287-.332-2.42-1.285-3.374-.954-.954-2.086-1.227-3.374-1.285C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.879 1.44 1.44 0 0 0 0-2.879z"/>
+                    </svg>
+                    
+                    Instagram
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </article>
+
+    <!-- Related Posts Section (optional) -->
+    <section class="bg-gray-100 py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-12">More Articles You Might Like</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Add related posts here dynamically -->
+                {% for past_post in past_posts %}
+                <a href="{% url 'blog_detail' past_post.slug %}" class="block bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300">
+                    {% if past_post.cover_image %}
+                    <img src="{{ past_post.cover_image.url }}" alt="{{ past_post.title }}" class="w-full h-48 object-cover">
+                    {% else %}
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-gray-500">No Image</span>
+                    </div>
+                    {% endif %}
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">{{ past_post.title }}</h3>
+                        <p class="text-gray-700 mb-4">{{ past_post.excerpt|truncatewords:20 }}</p>
+                        <span class="text-sm text-gray-500">Read More →</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock content %}

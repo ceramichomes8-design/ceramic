@@ -1,0 +1,694 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<!-- Resource Hints -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://unpkg.com">
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+<!-- Critical CSS for Hero Section -->
+<style>
+.hero-banner{position:relative;height:100vh;margin-top:-5rem;z-index:0}
+@media(min-width:768px){.hero-banner{height:600px}}
+.hero-banner .absolute{position:absolute}
+.hero-banner .inset-0{inset:0}
+.hero-banner .bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}
+.hero-banner .from-slate-900{--tw-gradient-from:#0f172a;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to,rgba(15,23,42,0))}
+.hero-banner .via-slate-800{--tw-gradient-stops:var(--tw-gradient-from),#1e293b,var(--tw-gradient-to,rgba(30,41,59,0))}
+.hero-banner .to-slate-700{--tw-gradient-to:#334155}
+.hero-banner .opacity-30{opacity:.3}
+.hero-banner img{width:100%;height:100%;object-fit:cover}
+.hero-banner .relative{position:relative}
+.hero-banner .h-full{height:100%}
+.hero-banner .flex{display:flex}
+.hero-banner .items-center{align-items:center}
+.hero-banner .justify-center{justify-content:center}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner - Optimized with Critical CSS -->
+<section class="hero-banner relative h-screen md:h-[600px] -mt-20 z-0 fade-in">
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700">
+        <div class="absolute inset-0 opacity-30">
+            <img
+                src="{% static 'images/finishes.webp' %}"
+                alt="Premium tiles background"
+                class="w-full h-full object-cover"
+                width="1920"
+                height="600"
+                fetchpriority="high"
+                decoding="async"
+            >
+        </div>
+    </div>
+
+    <div class="relative h-full flex items-center justify-center">
+        <div class="text-center text-white max-w-4xl px-4 md:px-8">
+            <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 leading-tight tracking-tight">
+                Premium Ceramic & Vitrified Tiles
+            </h1>
+            <p class="font-serif text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed font-light tracking-wide">
+                Transform Your Space with Excellence in Design & Durability
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="{% url 'browse_tiles' %}" class="font-heading text-sm md:text-base bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold tracking-widest transition-all duration-300 shadow-lg hover:shadow-xl">
+                    EXPLORE COLLECTIONS
+                </a>
+                <a href="#contact" class="font-heading text-sm md:text-base border-2 border-white text-white hover:bg-white hover:text-slate-900 px-8 py-4 rounded-lg font-bold tracking-widest transition-all duration-300">
+                    GET IN TOUCH
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Content Wrapper -->
+<div class="relative z-10">
+
+    <!-- Category Carousel Section -->
+    <section class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-xl border border-white/50 mb-16 fade-in-up">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-900 mb-3 tracking-wide">Browse Our Collections</h2>
+                <p style="font-family: 'Merriweather', serif;" class="text-gray-600 text-lg font-bold italic">Discover tiles for every room and style</p>
+            </div>
+            <div class="relative">
+                <div class="carousel-wrapper" id="carousel-wrapper">
+                    <div class="carousel-container flex transition-transform ease-linear" id="category-carousel">
+                        {% for category in categories %}
+                            {% for subcategory in category.subcategories.all %}
+                                <div class="flex-none w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/5 px-2">
+                                    <a href="{% url 'subcategory_detail' subcategory.id %}" class="mt-2 text-blue-800 text-sm hover:underline">
+                                        <div class="rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group border border-gray-100 h-full">
+                                            <div class="aspect-square bg-gray-100">
+                                                {% if subcategory.image.url %}
+                                                    <img
+                                                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23e5e7eb' width='400' height='400'/%3E%3C/svg%3E"
+                                                        data-src="{{ subcategory.image.url }}"
+                                                        alt="{{ subcategory.name }}"
+                                                        class="lazyload w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                        width="400"
+                                                        height="400"
+                                                        loading="lazy"
+                                                    />
+                                                {% else %}
+                                                    <img 
+                                                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23e5e7eb' width='400' height='400'/%3E%3C/svg%3E"
+                                                        data-src="https://via.placeholder.com/400" 
+                                                        alt="{{ subcategory.name }}" 
+                                                        class="lazyload w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                        width="400"
+                                                        height="400"
+                                                        loading="lazy"
+                                                    >
+                                                {% endif %}
+                                            </div>
+                                            <div class="p-4 text-center">
+                                                <h3 class="font-heading font-bold text-gray-900 text-sm md:text-base tracking-wide">{{ subcategory.name }}</h3>
+                                                <span class="text-xs text-blue-600">View Details</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browse Tiles By Section -->
+    <section class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-xl border border-gray/50 mb-16 fade-in">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 animate-fade-in-up">
+                <h2 class="font-display text-5xl md:text-6xl font-extrabold text-gray-900 mb-5 tracking-tight">Browse Tiles By</h2>
+                <p style="font-family: 'PT Serif', serif;" class="text-gray-600 text-lg max-w-2xl mx-auto font-bold italic">
+                    Discover our curated tile categories by finish, size, and color—crafted to elevate every design vision.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Finishes -->
+                <a href="{% url 'browse_tiles' %}" class="group relative rounded-3xl overflow-hidden shadow-xl transform transition-all duration-500 hover:scale-105">
+                    <div class="absolute inset-0 bg-cover bg-center brightness-90 transition-all duration-500 group-hover:brightness-75">
+                        <img 
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23374151' width='800' height='600'/%3E%3C/svg%3E"
+                            data-src="{% static 'images/finishes.webp' %}"
+                            alt="Finishes"
+                            class="lazyload w-full h-full object-cover"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="absolute inset-0 bg-white/10 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="relative z-10 flex flex-col items-center justify-center h-80 text-white px-6 text-center">
+                        <h3 class="text-6xl font-semibold mb-2 drop-shadow-sm">Finishes</h3>
+                        <p class="text-lg font-light drop-shadow-md">Matte, Glossy, Textured & More</p>
+                        <div class="mt-6 inline-block bg-white text-black px-6 py-2 rounded-full text-sm font-semibold opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition duration-300">
+                            Explore Finishes →
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Sizes -->
+                <a href="{% url 'browse_tiles' %}" class="group relative rounded-3xl overflow-hidden shadow-xl transform transition-all duration-500 hover:scale-105">
+                    <div class="absolute inset-0 bg-cover bg-center brightness-90 transition-all duration-500 group-hover:brightness-75">
+                        <img 
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23374151' width='800' height='600'/%3E%3C/svg%3E"
+                            data-src="{% static 'images/shapes.webp' %}"
+                            alt="Sizes"
+                            class="lazyload w-full h-full object-cover"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="absolute inset-0 bg-white/10 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="relative z-10 flex flex-col items-center justify-center h-80 text-white px-6 text-center">
+                        <h3 class="text-6xl font-semibold mb-2 drop-shadow-sm">Sizes</h3>
+                        <p class="text-lg font-light drop-shadow-md">12x12, 24x24, Custom Cuts</p>
+                        <div class="mt-6 inline-block bg-white text-black px-6 py-2 rounded-full text-sm font-semibold opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition duration-300">
+                            Explore Sizes →
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Colors -->
+                <a href="{% url 'browse_tiles' %}" class="group relative rounded-3xl overflow-hidden shadow-xl transform transition-all duration-500 hover:scale-105">
+                    <div class="absolute inset-0 bg-cover bg-center brightness-90 transition-all duration-500 group-hover:brightness-75">
+                        <img 
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23374151' width='800' height='600'/%3E%3C/svg%3E"
+                            data-src="{% static 'images/colors.webp' %}"
+                            alt="Colors"
+                            class="lazyload w-full h-full object-cover"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="absolute inset-0 bg-white/10 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="relative z-10 flex flex-col items-center justify-center h-80 text-white px-6 text-center">
+                        <h3 class="text-6xl font-semibold mb-2 drop-shadow-sm">Colors</h3>
+                        <p class="text-lg font-light drop-shadow-md">White, Black, Beige & Beyond</p>
+                        <div class="mt-6 inline-block bg-white text-black px-6 py-2 rounded-full text-sm font-semibold opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition duration-300">
+                            Explore Colors →
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-xl border border-gray/50 mb-16 fade-in">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="rounded-2xl shadow-xl relative aspect-video">
+                    <img 
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 384'%3E%3Crect fill='%23e5e7eb' width='800' height='384'/%3E%3C/svg%3E"
+                        data-src="https://i0.wp.com/blog.wishkarma.com/wp-content/uploads/2024/12/floor-tiles-main-.png?fit=1792%2C1024&ssl=1"
+                        alt="About Ceramic Homes"
+                        class="lazyload w-full h-full object-cover relative -top-4 hover:scale-105 transition-transform duration-700"
+                        width="800"
+                        height="384"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">About Ceramic Homes</h2>
+                    <p class="font-serif text-gray-600 mb-5 leading-relaxed text-lg">
+                        For over two decades, Ceramic Homes has been at the forefront of premium tile manufacturing and design. We specialize in creating exceptional ceramic, porcelain, and natural stone tiles that transform ordinary spaces into extraordinary environments.
+                    </p>
+                    <p class="font-serif text-gray-600 mb-8 leading-relaxed text-lg">
+                        Our commitment to quality, innovation, and customer satisfaction has made us a trusted partner for architects, designers, and homeowners worldwide.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 mb-8 py-6 border-t border-b border-gray-200">
+                        <div class="text-center">
+                            <div class="count font-display text-3xl font-bold text-blue-600" data-count="500">0+</div>
+                            <div class="font-heading text-sm text-gray-600 font-semibold tracking-wide">Products</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="count font-display text-3xl font-bold text-blue-600" data-count="998">0+</div>
+                            <div class="font-heading text-sm text-gray-600 font-semibold tracking-wide">Happy Clients</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="count font-display text-3xl font-bold text-blue-600" data-count="13">0+</div>
+                            <div class="font-heading text-sm text-gray-600 font-semibold tracking-wide">Years Experience</div>
+                        </div>
+                    </div>
+                    <a href='{% url "about_us" %}'>
+                        <button type="button" class="font-heading w-full bg-blue-600 hover:bg-blue-700 text-white py-3 text-sm font-bold rounded-lg shadow-md tracking-wider transition-all duration-300 hover:shadow-lg">
+                            LEARN MORE ABOUT US
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Designs Section -->
+    <section class="py-16 md:py-15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 style="font-family: 'Staatliches', sans-serif;" class="text-4xl md:text-5xl font-black text-gray-900 mb-3 tracking-wider uppercase">Premium Designs</h2>
+                <p style="font-family: 'Spectral', serif;" class="text-gray-600 text-lg font-bold italic">Explore our curated collection of stunning tile designs</p>
+            </div>
+            
+            {% if premium_designs %}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {% for design in premium_designs %}
+                        {% if forloop.first and design.is_featured %}
+                            <!-- FEATURED LARGE IMAGE -->
+                            <div class="md:row-span-2 overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 group lightbox-trigger"
+                                 data-image="{{ design.image.url }}"
+                                 data-title="{{ design.alt_text }}">
+                                <img 
+                                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 800'%3E%3Crect fill='%23e5e7eb' width='600' height='800'/%3E%3C/svg%3E"
+                                    data-src="{{ design.featured_image.url }}"
+                                    alt="{{ design.alt_text }}" 
+                                    class="lazyload w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    width="600"
+                                    height="800"
+                                    loading="lazy"
+                                >
+                            </div>
+                        {% else %}
+                            <!-- NORMAL IMAGE -->
+                            <div class="overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 group lightbox-trigger aspect-[3/2]"
+                                 data-image="{{ design.image.url }}"
+                                 data-title="{{ design.alt_text }}">
+                                <img 
+                                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect fill='%23e5e7eb' width='600' height='400'/%3E%3C/svg%3E"
+                                    data-src="{{ design.image.url }}" 
+                                    alt="{{ design.alt_text }}" 
+                                    class="lazyload w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    width="600"
+                                    height="400"
+                                    loading="lazy"
+                                >
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-12">
+                    <p class="text-gray-500 text-lg">No premium designs available at the moment.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-xl border border-gray/50 mb-16 fade-in">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 style="font-family: 'Righteous', sans-serif;" class="text-2xl md:text-5xl font-black text-gray-900 mb-3 tracking-wider uppercase">
+                    Our Prestigious Partners
+                </h2>
+                <p style="font-family: 'Libre Baskerville', serif;" class="text-gray-600 text-lg font-bold italic">
+                   Trusted by leading brands and organizations
+                </p>
+            </div>
+
+            <div class="overflow-hidden relative w-full">
+                <div class="clients-carousel flex items-center animate-scroll-mobile md:animate-scroll-desktop">
+                    {% for brand in partners %}
+                        <div class="flex-shrink-0 px-6 md:px-16">
+                            <img 
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 64'%3E%3Crect fill='%23f3f4f6' width='128' height='64'/%3E%3C/svg%3E"
+                                data-src="{% if brand.image %}{{ brand.image.url }}{% endif %}" 
+                                alt="{{brand.name}}" 
+                                class="lazyload h-12 w-24 md:h-16 md:w-32 object-contain rounded-lg shadow-md hover:shadow-lg transition-shadow"
+                                width="128"
+                                height="64"
+                                loading="lazy"
+                            >
+                        </div>
+                    {% endfor %}
+                    <!-- Duplicate for infinite scroll -->
+                    {% for brand in partners %}
+                        <div class="flex-shrink-0 px-6 md:px-16">
+                            <img 
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 64'%3E%3Crect fill='%23f3f4f6' width='128' height='64'/%3E%3C/svg%3E"
+                                data-src="{% if brand.image %}{{ brand.image.url }}{% endif %}" 
+                                alt="{{brand.name}}" 
+                                class="lazyload h-12 w-24 md:h-16 md:w-32 object-contain rounded-lg shadow-md hover:shadow-lg transition-shadow"
+                                width="128"
+                                height="64"
+                                loading="lazy"
+                            >
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Completed Projects Section -->
+    <section class="py-16 md:py-15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 style="font-family: 'Alfa Slab One', sans-serif;" class="text-2xl md:text-5xl font-black text-gray-900 mb-3 tracking-wide uppercase">
+                    Completed Projects
+                </h2>
+                <p style="font-family: 'Playfair Display', serif;" class="text-gray-600 text-lg font-bold italic">
+                   See how we transform spaces into masterpieces
+                </p>
+            </div>
+            
+            {% if completed_projects %}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {% for project in completed_projects %}
+                        <div class="rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 group">
+                            <div class="overflow-hidden aspect-video">
+                                <img 
+                                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect fill='%23e5e7eb' width='600' height='400'/%3E%3C/svg%3E"
+                                    data-src="{{ project.image.url }}"
+                                    alt="{{ project.alt_text }}"
+                                    class="lightbox-trigger lazyload w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 cursor-pointer project-img"
+                                    width="600"
+                                    height="400"
+                                    loading="lazy"
+                                    data-image="{{ project.image.url }}"
+                                    data-title="{{ project.title }}"
+                                    data-description="{{ project.description }}"
+                                >
+                            </div>
+                            <div class="p-6 bg-white bg-opacity-80">
+                                <h3 class="font-display text-xl font-bold text-gray-900 mb-3">{{ project.title }}</h3>
+                                <p class="font-serif text-gray-600 leading-relaxed text-sm font-light">{{ project.description }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-12">
+                    <p class="text-gray-500 text-lg">No completed projects available at the moment.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Modal for Image Zoom -->
+    <div id="imageModal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 hidden">
+        <div class="relative bg-white rounded-xl p-4 max-w-4xl w-full">
+            <button onclick="closeModal()" class="absolute top-2 right-2 text-white bg-gray-800 rounded-full p-2">
+                ✕
+            </button>
+            <div class="text-center mb-6">
+                <h2 id="modalTitle" class="text-2xl font-bold text-gray-900"></h2>
+                <p id="modalDescription" class="text-gray-600 mt-2 text-lg"></p>
+            </div>
+            <img id="modalImage" src="" alt="Project Image" class="w-full h-auto rounded-xl">
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-xl border border-gray-200 mb-16 fade-in">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-black mb-3">What Our Customers Say</h2>
+                <p class="font-serif text-gray-600 text-lg font-light">Hear from homeowners and designers who've transformed their spaces</p>
+            </div>
+            
+            <div class="relative">
+                <div class="overflow-hidden">
+                    <div id="carousel" class="flex transition-transform duration-500 ease-in-out">
+                        <!-- Review 1 -->
+                        <div class="w-full md:w-1/3 flex-shrink-0 px-4">
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-8 border border-gray-200 hover:bg-white/20 transition-all duration-300 h-full">
+                                <div class="flex items-center mb-4">
+                                    <div class="flex text-yellow-400">
+                                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                    </div>
+                                </div>
+                                <p class="font-serif text-gray-700 mb-4 leading-relaxed font-light">"Ceramic Homes provided exceptional quality tiles and fantastic customer service. Our kitchen looks absolutely stunning!"</p>
+                                <div>
+                                    <p class="font-heading text-black font-bold tracking-wide">Priya Sharma</p>
+                                    <p class="font-serif text-gray-500 text-sm font-light">Homeowner, Nagpur</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="w-full md:w-1/3 flex-shrink-0 px-4">
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-8 border border-gray-200 hover:bg-white/20 transition-all duration-300 h-full">
+                                <div class="flex items-center mb-4">
+                                    <div class="flex text-yellow-400">
+                                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                    </div>
+                                </div>
+                                <p class="font-serif text-gray-700 mb-4 leading-relaxed font-light">"As an architect, I recommend Ceramic Homes to all my clients. The variety and quality are unmatched in the market."</p>
+                                <div>
+                                    <p class="font-heading text-black font-bold tracking-wide">Rajesh Desai</p>
+                                    <p class="font-serif text-gray-500 text-sm font-light">Architect, Mumbai</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="w-full md:w-1/3 flex-shrink-0 px-4">
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-8 border border-gray-200 hover:bg-white/20 transition-all duration-300 h-full">
+                                <div class="flex items-center mb-4">
+                                    <div class="flex text-yellow-400">
+                                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                    </div>
+                                </div>
+                                <p class="font-serif text-gray-700 mb-4 leading-relaxed font-light">"Installed their bathroom tiles 3 years ago. Still look brand new! Definitely worth the investment."</p>
+                                <div>
+                                    <p class="font-heading text-black font-bold tracking-wide">Anjali Verma</p>
+                                    <p class="font-serif text-gray-500 text-sm font-light">Customer, Pune</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 4 -->
+                        <div class="w-full md:w-1/3 flex-shrink-0 px-4">
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-8 border border-gray-200 hover:bg-white/20 transition-all duration-300 h-full">
+                                <div class="flex items-center mb-4">
+                                    <div class="flex text-yellow-400">
+                                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                    </div>
+                                </div>
+                                <p class="font-serif text-gray-700 mb-4 leading-relaxed font-light">"The team was professional and the installation was flawless. Our living room transformation exceeded all expectations!"</p>
+                                <div>
+                                    <p class="font-heading text-black font-bold tracking-wide">Vikram Malhotra</p>
+                                    <p class="font-serif text-gray-500 text-sm font-light">Business Owner, Delhi</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 5 -->
+                        <div class="w-full md:w-1/3 flex-shrink-0 px-4">
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-8 border border-gray-200 hover:bg-white/20 transition-all duration-300 h-full">
+                                <div class="flex items-center mb-4">
+                                    <div class="flex text-yellow-400">
+                                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                    </div>
+                                </div>
+                                <p class="font-serif text-gray-700 mb-4 leading-relaxed font-light">"Beautiful designs and excellent durability. My clients are always impressed with the tile selections we make from Ceramic Homes."</p>
+                                <div>
+                                    <p class="font-heading text-black font-bold tracking-wide">Meera Iyer</p>
+                                    <p class="font-serif text-gray-500 text-sm font-light">Interior Designer, Bangalore</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 6 -->
+                        <div class="w-full md:w-1/3 flex-shrink-0 px-4">
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-8 border border-gray-200 hover:bg-white/20 transition-all duration-300 h-full">
+                                <div class="flex items-center mb-4">
+                                    <div class="flex text-yellow-400">
+                                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                    </div>
+                                </div>
+                                <p class="font-serif text-gray-700 mb-4 leading-relaxed font-light">"Affordable pricing without compromising on quality. Ceramic Homes is my go-to choice for all tiling projects."</p>
+                                <div>
+                                    <p class="font-heading text-black font-bold tracking-wide">Suresh Patel</p>
+                                    <p class="font-serif text-gray-500 text-sm font-light">Contractor, Ahmedabad</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Review 4 -->
+                        <div class="w-full md:w-1/3 flex-shrink-0 px-4">
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-8 border border-gray-200 hover:bg-white/20 transition-all duration-300 h-full">
+                                <div class="flex items-center mb-4">
+                                    <div class="flex text-yellow-400">
+                                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                    </div>
+                                </div>
+                                <p class="font-serif text-gray-700 mb-4 leading-relaxed font-light">"The team was professional and the installation was flawless. Our living room transformation exceeded all expectations!"</p>
+                                <div>
+                                    <p class="font-heading text-black font-bold tracking-wide">Vikram Malhotra</p>
+                                    <p class="font-serif text-gray-500 text-sm font-light">Business Owner, Delhi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <button id="prevBtn" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white rounded-full p-3 shadow-lg hover:bg-gray-50 transition-all duration-300 z-10">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <button id="nextBtn" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white rounded-full p-3 shadow-lg hover:bg-gray-50 transition-all duration-300 z-10">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+
+                <!-- Dots Indicator -->
+                <div class="flex justify-center gap-2 mt-8">
+                    <button class="dot w-2 h-2 rounded-full bg-gray-800 transition-all duration-300"></button>
+                    <button class="dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></button>
+                    <button class="dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></button>
+                    <button class="dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></button>
+                    <button class="dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></button>
+                    <button class="dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Contact Form -->
+                <div>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-3">Get In Touch</h2>
+                    <p class="font-serif text-gray-600 mb-8 text-lg font-light">
+                        Have a question? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+                    </p>
+                    <form method="POST" action="" class="space-y-6">
+                        {% csrf_token %}
+                        {% if messages %}
+                            <div class="mb-4">
+                                {% for message in messages %}
+                                    <p class="text-green-600 font-semibold">{{ message }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <div>
+                            <label class="font-heading block text-gray-700 mb-2 text-sm font-bold tracking-wide">Email</label>
+                            <input type="email" name="email" placeholder="you@example.com" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none text-sm placeholder-gray-500 shadow-sm transition duration-200">
+                        </div>
+
+                        <div>
+                            <label class="font-heading block text-gray-700 mb-2 text-sm font-bold tracking-wide">Phone</label>
+                            <input type="tel" name="phone" placeholder="+1 (555) 123-4567"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none text-sm placeholder-gray-500 shadow-sm transition duration-200">
+                        </div>
+
+                        <div>
+                            <label class="font-heading block text-gray-700 mb-2 text-sm font-bold tracking-wide">Preferred Timing</label>
+                            <input type="text" name="timing" placeholder="e.g., Mon-Fri 9am-5pm"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none text-sm placeholder-gray-500 shadow-sm transition duration-200">
+                        </div>
+
+                        <div>
+                            <label class="font-heading block text-gray-700 mb-2 text-sm font-bold tracking-wide">Message</label>
+                            <textarea name="message" rows="5" placeholder="Write a few words about your project..." required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none text-sm placeholder-gray-500 shadow-sm transition duration-200"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="font-heading w-full bg-blue-600 hover:bg-blue-700 text-white py-3 text-sm font-bold rounded-lg shadow-md tracking-wider transition-all duration-300 hover:shadow-lg">
+                            SEND MESSAGE
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Map -->
+                <div class="rounded-2xl overflow-hidden shadow-xl h-[400px] md:h-full">
+                    <iframe
+                        class="w-full h-full"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.218743706598!2d79.0958146!3d21.1051112!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4bf45cd8c1eb7%3A0x7b03c47451d79ead!2sJai%20Umiya%20Plaza%2C%20Manewada%20Road%2C%20Nagpur%2C%20Maharashtra%2C%20India!5e0!3m2!1sen!2sin!4v1697031523285!5m2!1sen!2sin"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Ceramic Homes Location">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky WhatsApp Button -->
+    <a href="https://wa.me/919404093433" target="_blank" rel="noopener"
+       class="fixed bottom-5 right-5 flex items-center gap-2 group z-50">
+        <div class="bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-lg transition-all duration-300 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-6 h-6" aria-label="WhatsApp">
+                <path d="M16.6 13.6c-.2-.1-1.2-.6-1.3-.6s-.3-.1-.4.1-.4.6-.5.7c-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.5-.9-.6-.6-.9-1.2-1-1.4-.1-.2 0-.3.1-.4s.2-.3.3-.4c.1-.1.1-.2.2-.3.1-.1.1-.2 0-.4s-.4-1.1-.6-1.5c-.2-.4-.3-.3-.4-.3h-.4c-.1 0-.4.1-.6.3s-.8.8-.8 2 .8 2.3.9 2.4c.1.1 1.6 2.5 4 3.5.6.2 1 .4 1.4.5.6.2 1.2.2 1.6.1.5-.1 1.2-.5 1.4-1 .2-.5.2-.9.1-1-.1-.1-.2-.1-.4-.2zM12 2C6.5 2 2 6.1 2 11.1c0 1.9.6 3.7 1.6 5.3L2 22l5.8-1.5c1.6.9 3.4 1.3 5.2 1.3 5.5 0 10-4.1 10-9.1S17.5 2 12 2z"/>
+            </svg>
+            <span class="group-hover:opacity-100 text-white text-sm font-medium px-3 py-1 rounded-full transition-opacity duration-300">
+                Contact Us
+            </span>
+        </div>
+    </a>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="fixed inset-0 bg-black bg-opacity-95 z-50 hidden items-center justify-center p-4" style="backdrop-filter: blur(10px);">
+    <button id="closeLightbox" class="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors z-10 p-2 rounded-full hover:bg-white/10">
+        ✕
+    </button>
+    <button id="prevLightbox" class="absolute left-4 top-1/2 -translate-y-1/2 text-white text-4xl hover:text-gray-300">‹</button>
+    <button id="nextLightbox" class="absolute right-4 top-1/2 -translate-y-1/2 text-white text-4xl hover:text-gray-300">›</button>
+
+    <div class="max-w-5xl max-h-full flex flex-col items-center justify-center">
+        <img id="lightboxImage" src="" alt="Lightbox image" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl">
+        <div id="lightboxTitle" class="text-white text-lg font-semibold mt-4"></div>
+    </div>
+</div>
+<script src="{% static 'js/lightbox.js' %}"></script>
+<!-- Deferred JavaScript Loading -->
+<script>
+// Inline critical scripts for immediate execution
+window.closeModal=function(){document.getElementById('imageModal').classList.add('hidden')};
+
+// Defer all non-critical scripts
+window.addEventListener('load', function() {
+    // Load lazyload
+    const lazyScript = document.createElement('script');
+    lazyScript.src = "{% static 'js/lazyload.js' %}";
+    lazyScript.defer = true;
+    document.body.appendChild(lazyScript);
+    
+    // Load category carousel
+    const carouselScript = document.createElement('script');
+    carouselScript.src = "{% static 'js/category-carousel.js' %}";
+    carouselScript.defer = true;
+    document.body.appendChild(carouselScript);
+    
+    // Load testimonials
+    const testimonialsScript = document.createElement('script');
+    testimonialsScript.src = "{% static 'js/testimonials.js' %}";
+    testimonialsScript.defer = true;
+    document.body.appendChild(testimonialsScript);
+    
+    
+    // Load main.js
+    const mainScript = document.createElement('script');
+    mainScript.src = "{% static 'js/main.js' %}";
+    mainScript.defer = true;
+    document.body.appendChild(mainScript);
+});
+</script>
+
+{% endblock content %}

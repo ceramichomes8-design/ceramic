@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- Main Content Area -->
+            <div class="w-full">
+                <!-- Header with Text Content -->
+                <div class="mb-12 fade-in-up" style="animation-delay: 0.1s">
+                    <div class="flex flex-col lg:flex-row lg:items-center space-y-8 lg:space-y-0 lg:space-x-12">
+                        <!-- Enhanced Image Section -->
+                        <div class="w-full lg:w-1/2 xl:w-3/5 relative group">
+                            <div class="relative h-80 md:h-96 lg:h-[28rem] xl:h-[32rem] bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-700 image-hover-zoom">
+                                {% if subcategory.image %}
+                                    <img src="{{ subcategory.image.url }}" 
+                                         alt="{{ subcategory.name }}" 
+                                         class="w-full h-full object-cover transition-all duration-1000 group-hover:scale-105 group-hover:brightness-110">
+                                {% else %}
+                                    <div class="w-full h-full flex items-center justify-center text-gray-300 transition-all duration-500 group-hover:text-gray-400">
+                                        <div class="text-center space-y-4">
+                                            <svg class="w-24 h-24 mx-auto transition-all duration-500 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                                            </svg>
+                                            <p class="text-sm font-medium opacity-60">Category Image</p>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                                
+                                <!-- Decorative overlay -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                
+                                <!-- Floating badge -->
+                                <div class="absolute top-6 left-6">
+                                    <div class="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg">
+                                        <span class="text-sm font-semibold text-gray-700">{{ subcategory.category.owner.name|upper }}</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Corner accent -->
+                                <div class="absolute bottom-6 right-6">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-full backdrop-blur-sm border border-white/30"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Subtle glow effect -->
+                            <div class="absolute -inset-1 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10"></div>
+                        </div>
+                        
+                        <!-- Text Content -->
+                        <div class="flex-1 lg:pl-8 fade-in-right" style="animation-delay: 0.3s">
+                            <div class="space-y-6">
+                                <!-- Breadcrumb -->
+                                <div class="inline-block">
+                                    <nav class="flex" aria-label="Breadcrumb">
+                                        <ol class="flex items-center space-x-2 text-sm text-gray-500">
+                                            <li>
+                                                {% comment %} <a href="{% url 'category_detail' subcategory.category.name %}" class="hover:text-blue-600 transition-colors duration-300">
+                                                    {{ subcategory.category.name }}
+                                                </a> {% endcomment %}
+                                            </li>
+                                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                            <li>
+                                                <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent font-medium">
+                                                    {{ subcategory.name }}
+                                                </span>
+                                            </li>
+                                        </ol>
+                                    </nav>
+                                </div>
+                                
+                                <!-- Subcategory badge -->
+                                <div class="inline-block">
+                                    <span class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-medium tracking-wide">
+                                        COLLECTION
+                                    </span>
+                                </div>
+                                
+                                <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 slide-in-title leading-tight" style="font-family: 'Cinzel', serif;">
+                                    {{ subcategory.name }}
+                                </h1>
+                                
+                                <!-- Category description if available -->
+                                {% if subcategory.category.description %}
+                                    <div class="space-y-4">
+                                        <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></div>
+                                        <p class="text-gray-700 leading-relaxed text-lg lg:text-xl font-light max-w-2xl fade-in-text" style="animation-delay: 0.5s">
+                                            {{ subcategory.category.description }}
+                                        </p>
+                                    </div>
+                                {% endif %}
+                                
+                                <!-- Stats or highlights -->
+                                <div class="flex items-center space-x-8 pt-4 fade-in-text" style="animation-delay: 0.7s">
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-gray-900">{{ total_products|default:"0" }}</div>
+                                        <div class="text-sm text-gray-600 uppercase tracking-wide">Products</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-gray-900">Premium</div>
+                                        <div class="text-sm text-gray-600 uppercase tracking-wide">Quality</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Section -->
+                {% if products %}
+                <div class="mb-16 fade-in-up" style="animation-delay: 0.2s">
+                    <!-- Section Header -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 slide-in-title" style="font-family: 'Cinzel', serif;">
+                                All Products
+                            </h2>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="bg-gray-100 px-3 py-1 rounded-full">
+                                    {{ total_products }} Products
+                                </span>
+                            </div>
+                        </div>
+                        <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+                        {% for tile in products %}
+                        <!-- Tile Card -->
+                        <div class="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-xl hover:border-gray-300 transition-all duration-500 transform hover:-translate-y-2 tile-card-entrance" 
+                        style="animation-delay: {{ forloop.counter0|floatformat:1|add:'0.1' }}s">
+                        <a href="{% url 'tile_detail' tile.id %}" class="block">
+                            
+                            <!-- Tile Image Container -->
+                            <div class="relative bg-gray-50 aspect-square overflow-hidden">
+                                {% if tile.image %}
+                                    <div class="relative group cursor-pointer">
+                                        <img src="{{ tile.image.url }}" 
+                                            alt="{{ tile.name }}" 
+                                            class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700 ease-out"
+                                            onclick="openModal('{{ tile.image.url }}', '{{ tile.name }}')" 
+                                        >
+                                        <!-- Click-to-open button -->
+                                        <button 
+                                            class="tile-open-btn absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-md 
+                                                opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                            onclick="openTileViewer('{{ tile.image.url }}', '{{ tile.name }}')"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                {% else %}
+                                    <div class="w-full h-full flex items-center justify-center text-gray-300 transition-colors duration-300 group-hover:text-gray-400">
+                                        <svg class="w-16 h-16 transition-all duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                                        </svg>
+                                    </div>
+                                {% endif %}
+
+                                <!-- Material badge on image -->
+                                {% if tile.material %}
+                                <div class="absolute top-2 left-2">
+                                    <span class="bg-white/90 backdrop-blur-sm text-xs font-semibold text-gray-700 px-2 py-1 rounded-full">
+                                        {{ tile.material|capfirst }}
+                                    </span>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Overlay for hover effect -->
+                                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-500 flex items-center justify-center">
+                                    <div class="transform scale-0 group-hover:scale-100 transition-transform duration-300 delay-200">
+                                        <div class="w-12 h-12 rounded-full bg-white bg-opacity-90 flex items-center justify-center">
+                                            <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tile Info -->
+                            <div class="p-5 space-y-3">
+                                <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors duration-300 line-clamp-2">
+                                    {{ tile.name }}
+                                </h3>
+                                
+                                <div class="space-y-2">
+                                    {% if tile.material %}
+                                    <div class="flex items-center text-sm text-gray-600 transform transition-all duration-300 group-hover:translate-x-1">
+                                        <svg class="w-4 h-4 mr-2 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.781 0-2.674-2.154-1.414-3.414l5-5A2 2 0 008 10.172V5L8 4z"></path>
+                                        </svg>
+                                        <span class="font-medium">{{ tile.material|capfirst }}</span>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if tile.dimensions %}
+                                    <div class="flex items-center text-sm text-gray-600 transform transition-all duration-300 group-hover:translate-x-1" style="transition-delay: 50ms">
+                                        <svg class="w-4 h-4 mr-2 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                                        </svg>
+                                        <span class="font-medium">{{ tile.dimensions }}</span>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if tile.finish %}
+                                    <div class="flex items-center text-sm text-gray-600 transform transition-all duration-300 group-hover:translate-x-1" style="transition-delay: 100ms">
+                                        <svg class="w-4 h-4 mr-2 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                        </svg>
+                                        <span class="font-medium">{{ tile.finish|capfirst }}</span>
+                                    </div>
+                                    {% endif %}
+                                </div>                                
+                            </div>
+
+                            <!-- View Detail Button -->
+                            <div class="px-5 pb-5">
+                                <a href="{% url 'tile_detail' tile.id %}" class="block">
+                                    <button class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-500 transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shadow-md group-hover:shadow-xl button-pulse">
+                                        <span class="flex items-center justify-center space-x-2 transition-all duration-300">
+                                            <span class="transition-all duration-300 group-hover:translate-x-1">View Details</span>
+                                            <svg class="w-4 h-4 transition-all duration-300 group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </span>
+                                    </button>
+                                </div>
+                            </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                {% else %}
+                <!-- Empty State (if no products) -->
+                <div class="text-center py-16 fade-in-up">
+                    <div class="mx-auto w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-6 transition-all duration-500 hover:bg-gray-200 hover:scale-110">
+                        <svg class="w-12 h-12 text-gray-400 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2 slide-in-title">No products found</h3>
+                    <p class="text-gray-600 fade-in-text">We couldn't find any products in this collection at the moment.</p>
+                    <div class="mt-6">
+                        {% comment %} <a href="{% url 'category_detail' subcategory.category.name %}" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-300">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                            </svg>
+                            Back to {{ subcategory.category.name }}
+                        </a> {% endcomment %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+<!-- NEW TILE FULLSCREEN VIEWER -->
+<div id="tileViewerModal" 
+     class="tile-viewer-modal fixed inset-0 bg-black/90 hidden items-center justify-center z-[9999] p-4">
+
+    <!-- Close button -->
+    <button onclick="closeTileViewer()" 
+            class="tile-close-btn absolute top-5 right-6 text-white text-4xl font-bold">
+        &times;
+    </button>
+
+    <div class="tile-viewer-content flex flex-col items-center text-center">
+        <img id="tileViewerImage" 
+             class="max-w-full max-h-[85vh] rounded-lg shadow-2xl border border-white/20">
+
+        <h2 id="tileViewerTitle" 
+            class="text-white text-xl font-medium mt-5"></h2>
+    </div>
+</div>
+
+<style>
+/* Custom animations */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slide-in-title {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes tile-card-entrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.slide-in-title {
+    animation: slide-in-title 0.8s ease-out forwards;
+}
+
+.tile-card-entrance {
+    animation: tile-card-entrance 0.5s ease-out forwards;
+}
+
+.fade-in-text {
+    animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.fade-in-right {
+    animation: slide-in-title 0.8s ease-out forwards;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+</style>
+<script>
+function openTileViewer(imageUrl, title) {
+    document.getElementById("tileViewerImage").src = imageUrl;
+    document.getElementById("tileViewerTitle").innerText = title;
+
+    const modal = document.getElementById("tileViewerModal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+}
+
+function closeTileViewer() {
+    const modal = document.getElementById("tileViewerModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+}
+
+// Close when clicking outside the image
+document.getElementById("tileViewerModal").addEventListener("click", function (e) {
+    if (e.target === this) closeTileViewer();
+});
+</script>
+
+
+{% endblock content %}

@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Browse Tiles | Ceramic Homes{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <!-- Header Section -->
+    <div class="bg-white/80 backdrop-blur-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <h1 class="font-display text-3xl md:text-4xl font-bold text-black mb-2">Browse Tiles</h1>
+            <p class="font-serif text-gray-600 text-lg font-light">Find your perfect tile by filtering through our collection</p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- Sidebar Filters -->
+            <aside class="lg:col-span-1">
+                <div class="sticky top-8 space-y-6">
+                    
+                    <!-- Active Filters Badge -->
+                    {% if active_filters_count > 0 %}
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <p class="font-semibold text-blue-900">Filters Applied</p>
+                            <a href="{% url 'browse_tiles' %}" class="text-sm text-blue-600 hover:text-blue-800 font-medium">Clear All</a>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            {% if selected_color %}
+                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded">
+                                <span class="text-gray-700">Color: <strong>{{ selected_color|title }}</strong></span>
+                                <a href="?finish={{ selected_finish }}&dimension={{ selected_dimension }}" class="text-red-500 hover:text-red-700">✕</a>
+                            </div>
+                            {% endif %}
+                            {% if selected_finish %}
+                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded">
+                                <span class="text-gray-700">Finish: <strong>{{ selected_finish|title }}</strong></span>
+                                <a href="?color={{ selected_color }}&dimension={{ selected_dimension }}" class="text-red-500 hover:text-red-700">✕</a>
+                            </div>
+                            {% endif %}
+                            {% if selected_dimension %}
+                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded">
+                                <span class="text-gray-700">Dimension: <strong>{{ selected_dimension }}</strong></span>
+                                <a href="?color={{ selected_color }}&finish={{ selected_finish }}" class="text-red-500 hover:text-red-700">✕</a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Color Filter -->
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                        <button class="filter-toggle w-full flex items-center justify-between mb-4" onclick="toggleFilter(this)">
+                            <h3 class="font-display text-lg font-bold text-black">Browse by Color</h3>
+                            <svg class="w-5 h-5 text-gray-600 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </button>
+                        <!-- Color Palette Grid -->
+<div class="grid grid-cols-5 gap-4 max-h-96 overflow-y-auto p-4">
+    {% for color in colors %}
+    <a href="?color={{ color.value }}&finish={{ selected_finish }}&dimension={{ selected_dimension }}" 
+       class="flex flex-col items-center group transition-all
+       {% if selected_color == color.value %}scale-110{% else %}hover:scale-105{% endif %}">
+
+        <!-- Color circle -->
+        <div class="w-10 h-10 rounded-full border-2 shadow-sm
+            {% if selected_color == color.value %}border-blue-500{% else %}border-gray-300{% endif %}"
+            style="{% if color.value == 'multicolor' %}background: {{ color.hex }};{% else %}background-color: {{ color.hex }};{% endif %}">
+        </div>
+
+        <!-- Optional small color name below circle -->
+        <span class="mt-1 text-xs text-gray-600 group-hover:text-black">
+            {{ color.label }}
+        </span>
+    </a>
+    {% endfor %}
+</div>
+
+                    </div>
+
+                    <!-- Finish Filter -->
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                        <button class="filter-toggle w-full flex items-center justify-between mb-4" onclick="toggleFilter(this)">
+                            <h3 class="font-display text-lg font-bold text-black">Browse by Finish</h3>
+                            <svg class="w-5 h-5 text-gray-600 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </button>
+                        <div class="filter-content space-y-3 max-h-96 overflow-y-auto hidden">
+                            {% for finish in finishes %}
+                            <div class="flex items-center">
+                                <a href="?color={{ selected_color }}&finish={{ finish.value }}&dimension={{ selected_dimension }}" 
+                                   class="flex items-center group flex-1 p-3 rounded-lg transition-all {% if selected_finish == finish.value %}bg-blue-50 border-2 border-blue-400{% else %}hover:bg-gray-50 border border-transparent{% endif %}">
+                                    <div class="w-5 h-5 rounded border-2 {% if selected_finish == finish.value %}border-blue-500 bg-blue-100{% else %}border-gray-300 bg-white{% endif %} mr-3"></div>
+                                    <span class="font-serif text-gray-800 group-hover:text-black {% if selected_finish == finish.value %}font-semibold text-blue-900{% endif %}">
+                                        {{ finish.label }}
+                                    </span>
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Dimension Filter -->
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                        <button class="filter-toggle w-full flex items-center justify-between mb-4" onclick="toggleFilter(this)">
+                            <h3 class="font-display text-lg font-bold text-black">Browse by Dimension</h3>
+                            <svg class="w-5 h-5 text-gray-600 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </button>
+                        <div class="filter-content space-y-3 max-h-96 overflow-y-auto hidden">
+                            {% for dimension in dimensions %}
+                            <div class="flex items-center">
+                                <a href="?color={{ selected_color }}&finish={{ selected_finish }}&dimension={{ dimension.value }}" 
+                                   class="flex items-center group flex-1 p-3 rounded-lg transition-all {% if selected_dimension == dimension.value %}bg-blue-50 border-2 border-blue-400{% else %}hover:bg-gray-50 border border-transparent{% endif %}">
+                                    <div class="w-5 h-5 rounded-sm border-2 {% if selected_dimension == dimension.value %}border-blue-500 bg-blue-100{% else %}border-gray-300 bg-white{% endif %} mr-3"></div>
+                                    <span class="font-serif text-gray-800 group-hover:text-black {% if selected_dimension == dimension.value %}font-semibold text-blue-900{% endif %}">
+                                        {{ dimension.label }}
+                                    </span>
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- Tiles Grid -->
+            <div class="lg:col-span-3">
+                {% if tiles %}
+                    <div class="flex items-center justify-between mb-6">
+                        <p class="text-gray-600 font-serif">
+                            Showing <strong>{{ tiles|length }}</strong> tile{{ tiles|length|pluralize }}
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {% for tile in tiles %}
+                        <div class="group bg-white rounded-xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 hover:border-gray-300">
+                            <!-- Image Container -->
+                            <div class="relative overflow-hidden bg-gray-100 h-64">
+                                {% if tile.image %}
+                                    <img src="{{ tile.image.url }}" alt="{{ tile.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                {% else %}
+                                    <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
+                                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Content -->
+                            <div class="p-5">
+                                <h3 class="font-display font-bold text-gray-900 text-lg mb-2 line-clamp-2">{{ tile.name }}</h3>
+                                
+                                <div class="space-y-3 mb-4 text-sm">
+                                    {% if tile.finish %}
+                                    <div class="flex items-center text-gray-700">
+                                        <span class="font-semibold text-gray-900 w-20">Finish:</span>
+                                        <span class="font-serif">{{ tile.get_finish_display }}</span>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if tile.dimensions %}
+                                    <div class="flex items-center text-gray-700">
+                                        <span class="font-semibold text-gray-900 w-20">Size:</span>
+                                        <span class="font-serif">{{ tile.get_dimensions_display }}</span>
+                                    </div>
+                                    {% endif %}
+                                </div>
+
+                                <button onclick="viewTileDetails('{{ tile.id }}')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="flex flex-col items-center justify-center py-16">
+                        <svg class="w-16 h-16 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p class="text-gray-600 text-lg font-serif mb-2">No tiles found</p>
+                        <p class="text-gray-500 font-light">Try adjusting your filters</p>
+                        <a href="{% url 'browse_tiles' %}" class="mt-4 text-blue-600 hover:text-blue-700 font-semibold">Clear Filters</a>
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleFilter(button) {
+    const content = button.nextElementSibling;
+    const icon = button.querySelector('svg');
+    
+    content.classList.toggle('hidden');
+    icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+function viewTileDetails(tileId) {
+    // Replace with your actual detail page URL pattern
+    window.location.href = `/tile_detail/${tileId}`;
+}
+</script>
+
+<style>
+.filter-content {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.filter-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.filter-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.filter-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.filter-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+</style>
+{% endblock %}

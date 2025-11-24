@@ -1,0 +1,17 @@
+[Unit]
+Description=gunicorn daemon for Ceramichomes
+After=network.target
+
+[Service]
+User=ceramic
+Group=www-data
+WorkingDirectory=/home/ceramic/Ceramichomes
+Environment="DJANGO_SETTINGS_MODULE=Ceramic.settings"
+ExecStart=/home/ceramic/Ceramichomes/venv/bin/gunicorn \
+          --access-logfile - \
+          --workers 3 \
+          --bind unix:/home/ceramic/Ceramichomes/Ceramic.sock \
+          Ceramic.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
